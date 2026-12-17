@@ -1,23 +1,3 @@
-function Donemmynaija_hidePreloader() {
-    const Donemmynaija_preloader = document.getElementById('Donemmynaija_preloader');
-    if (Donemmynaija_preloader) {
-        Donemmynaija_preloader.classList.add('Donemmynaija_preloader_hidden');
-    }
-}
-
-window.addEventListener('DOMContentLoaded', () => {
-    setTimeout(Donemmynaija_hidePreloader, 2200);
-});
-
-window.addEventListener('load', () => {
-    setTimeout(Donemmynaija_hidePreloader, 1200);
-});
-
-const Donemmynaija_skipBtn = document.getElementById('Donemmynaija_skipPreloader');
-if (Donemmynaija_skipBtn) {
-    Donemmynaija_skipBtn.addEventListener('click', Donemmynaija_hidePreloader);
-}
-
 // --- Gallery Modal Viewer ---
 function Donemmynaija_openGalleryModal(Donemmynaija_src, Donemmynaija_title) {
     const Donemmynaija_modal = document.getElementById('Donemmynaija_galleryModal');
@@ -41,36 +21,42 @@ window.addEventListener('click', (Donemmynaija_event) => {
     }
 });
 
-// --- Rain Canvas Animation ---
+// --- Smooth Rain Canvas Animation ---
 const Donemmynaija_canvas = document.getElementById('Donemmynaija_rainCanvas');
 if (Donemmynaija_canvas && Donemmynaija_canvas.getContext) {
     const Donemmynaija_ctx = Donemmynaija_canvas.getContext('2d');
+    const Donemmynaija_drops = [];
+
+    function Donemmynaija_initDrops(count) {
+        Donemmynaija_drops.length = 0;
+        for (let Donemmynaija_i = 0; Donemmynaija_i < count; Donemmynaija_i++) {
+            Donemmynaija_drops.push({
+                x: Math.random() * Donemmynaija_canvas.width,
+                y: Math.random() * Donemmynaija_canvas.height,
+                length: Math.random() * 80 + 40,
+                speed: Math.random() * 3.5 + 2,
+                opacity: Math.random() * 0.25 + 0.08
+            });
+        }
+    }
 
     function Donemmynaija_resizeCanvas() {
         Donemmynaija_canvas.width = window.innerWidth;
         Donemmynaija_canvas.height = window.innerHeight;
+        Donemmynaija_initDrops(50);
     }
+
     Donemmynaija_resizeCanvas();
     window.addEventListener('resize', Donemmynaija_resizeCanvas);
-
-    const Donemmynaija_drops = [];
-    for (let Donemmynaija_i = 0; Donemmynaija_i < 55; Donemmynaija_i++) {
-        Donemmynaija_drops.push({
-            x: Math.random() * Donemmynaija_canvas.width,
-            y: Math.random() * Donemmynaija_canvas.height,
-            length: Math.random() * 80 + 40,
-            speed: Math.random() * 4 + 2,
-            opacity: Math.random() * 0.3 + 0.1
-        });
-    }
 
     function Donemmynaija_drawRain() {
         Donemmynaija_ctx.clearRect(0, 0, Donemmynaija_canvas.width, Donemmynaija_canvas.height);
 
-        Donemmynaija_drops.forEach(Donemmynaija_drop => {
-            const Donemmynaija_angleOffset = 25;
-            const Donemmynaija_endX = Donemmynaija_drop.x - (Donemmynaija_drop.length * Math.sin(Donemmynaija_angleOffset * Math.PI / 180));
-            const Donemmynaija_endY = Donemmynaija_drop.y + (Donemmynaija_drop.length * Math.cos(Donemmynaija_angleOffset * Math.PI / 180));
+        for (let Donemmynaija_i = 0; Donemmynaija_i < Donemmynaija_drops.length; Donemmynaija_i++) {
+            const Donemmynaija_drop = Donemmynaija_drops[Donemmynaija_i];
+            const Donemmynaija_angleOffset = 25 * Math.PI / 180;
+            const Donemmynaija_endX = Donemmynaija_drop.x - (Donemmynaija_drop.length * Math.sin(Donemmynaija_angleOffset));
+            const Donemmynaija_endY = Donemmynaija_drop.y + (Donemmynaija_drop.length * Math.cos(Donemmynaija_angleOffset));
 
             const Donemmynaija_gradient = Donemmynaija_ctx.createLinearGradient(
                 Donemmynaija_drop.x,
@@ -95,11 +81,12 @@ if (Donemmynaija_canvas && Donemmynaija_canvas.getContext) {
                 Donemmynaija_drop.y = -100;
                 Donemmynaija_drop.x = Math.random() * (Donemmynaija_canvas.width + 200);
             }
-        });
+        }
 
         requestAnimationFrame(Donemmynaija_drawRain);
     }
-    Donemmynaija_drawRain();
+
+    requestAnimationFrame(Donemmynaija_drawRain);
 }
 
 // --- Mobile Navigation ---

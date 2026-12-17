@@ -4,7 +4,7 @@
     --Donemmynaija_gold: #fbbf24;
     --Donemmynaija_text_white: #ffffff;
     --Donemmynaija_text_muted: #8a99ad;
-    --Donemmynaija_card_bg: rgba(15, 23, 42, 0.85);
+    --Donemmynaija_card_bg: rgba(15, 23, 42, 0.88);
 }
 
 * {
@@ -26,134 +26,6 @@ body {
     overflow-x: hidden;
 }
 
-/* Preloader with Moving Train */
-#Donemmynaija_preloader {
-    position: fixed;
-    inset: 0;
-    background-color: #050811;
-    z-index: 9999;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    transition: opacity 0.6s ease, visibility 0.6s ease;
-}
-
-#Donemmynaija_preloader.Donemmynaija_preloader_hidden {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-}
-
-.Donemmynaija_preloader_content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 1.5rem;
-    width: 100%;
-    max-width: 640px;
-}
-
-.Donemmynaija_train_track {
-    width: 100%;
-    height: 118px;
-    position: relative;
-    overflow: hidden;
-    border-bottom: 2px dashed rgba(0, 229, 255, 0.45);
-    margin-bottom: 1rem;
-}
-
-.Donemmynaija_moving_train {
-    position: absolute;
-    bottom: 6px;
-    left: -240px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    animation: Donemmynaija_trainMove 3.2s linear infinite;
-}
-
-@keyframes Donemmynaija_trainMove {
-    0% { left: -240px; transform: translateY(0px); }
-    25% { transform: translateY(-3px); }
-    50% { left: calc(50% - 85px); transform: translateY(0px); }
-    75% { transform: translateY(-3px); }
-    100% { left: 105%; transform: translateY(0px); }
-}
-
-.Donemmynaija_preloader_logo {
-    width: 150px;
-    height: 78px;
-    object-fit: cover;
-    border-radius: 10px;
-    border: 2px solid var(--Donemmynaija_accent_blue);
-    box-shadow: 0 0 22px rgba(0, 229, 255, 0.5);
-}
-
-.Donemmynaija_train_badge {
-    margin-top: 4px;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    color: var(--Donemmynaija_gold);
-}
-
-.Donemmynaija_preloader_artist_img {
-    width: 84px;
-    height: 84px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid var(--Donemmynaija_gold);
-    margin-bottom: 0.8rem;
-}
-
-.Donemmynaija_preloader_title {
-    font-size: 1.7rem;
-    font-weight: 700;
-    letter-spacing: 3px;
-    color: var(--Donemmynaija_text_white);
-    margin-bottom: 0.3rem;
-}
-
-.Donemmynaija_preloader_subtitle {
-    font-size: 0.92rem;
-    color: var(--Donemmynaija_gold);
-    margin-bottom: 1.2rem;
-    font-weight: 600;
-}
-
-.Donemmynaija_loader_bar {
-    width: 220px;
-    height: 4px;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 10px;
-    overflow: hidden;
-    margin-bottom: 1rem;
-}
-
-.Donemmynaija_loader_progress {
-    width: 0%;
-    height: 100%;
-    background: var(--Donemmynaija_accent_blue);
-    box-shadow: 0 0 10px var(--Donemmynaija_accent_blue);
-    animation: Donemmynaija_fillProgress 2.2s ease-in-out forwards;
-}
-
-@keyframes Donemmynaija_fillProgress {
-    0% { width: 0%; }
-    100% { width: 100%; }
-}
-
-.Donemmynaija_skip_btn {
-    background: transparent;
-    border: 1px solid var(--Donemmynaija_accent_blue);
-    color: var(--Donemmynaija_accent_blue);
-    padding: 0.4rem 1rem;
-    border-radius: 20px;
-    cursor: pointer;
-    font-size: 0.82rem;
-}
-
 /* Rain Canvas */
 #Donemmynaija_rainCanvas {
     position: fixed;
@@ -173,8 +45,7 @@ body {
     width: 100%;
     z-index: 100;
     padding: 0.85rem 5%;
-    background: rgba(8, 12, 22, 0.94);
-    backdrop-filter: blur(10px);
+    background: rgba(8, 12, 22, 0.96);
     border-bottom: 1px solid rgba(0, 229, 255, 0.15);
 }
 
@@ -226,7 +97,6 @@ body {
     text-decoration: none;
     font-size: 0.9rem;
     font-weight: 500;
-    transition: color 0.3s ease;
 }
 
 .Donemmynaija_nav_links a:hover {
@@ -238,7 +108,6 @@ body {
     color: var(--Donemmynaija_gold) !important;
     padding: 0.45rem 1.1rem;
     border-radius: 20px;
-    transition: all 0.3s ease !important;
 }
 
 .Donemmynaija_btn_talk:hover {
@@ -247,10 +116,10 @@ body {
 }
 
 /* Sections */
-.Donemmynaija_fade_section {
+.Donemmynaija_section {
     position: relative;
     z-index: 2;
-    min-height: 75vh;
+    min-height: 70vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -259,8 +128,6 @@ body {
     max-width: 1120px;
     margin: 0 auto;
     text-align: center;
-    opacity: 1;
-    transform: translateY(0);
 }
 
 .Donemmynaija_top_tag {
@@ -325,16 +192,10 @@ body {
     font-weight: 700;
     padding: 0.85rem 1.7rem;
     border-radius: 30px;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .Donemmynaija_cta_secondary {
     background: var(--Donemmynaija_accent_blue);
-}
-
-.Donemmynaija_cta_btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 0 20px rgba(0, 229, 255, 0.4);
 }
 
 /* Fee Card */
@@ -378,12 +239,6 @@ body {
     display: flex;
     align-items: flex-start;
     gap: 1rem;
-    transition: all 0.3s ease;
-}
-
-.Donemmynaija_exp_card:hover {
-    border-color: var(--Donemmynaija_accent_blue);
-    transform: translateY(-3px);
 }
 
 .Donemmynaija_highlight_card {
@@ -431,11 +286,6 @@ body {
     height: 100%;
     object-fit: cover;
     object-position: top;
-    transition: transform 0.4s ease;
-}
-
-.Donemmynaija_grid_card:hover img {
-    transform: scale(1.06);
 }
 
 .Donemmynaija_card_overlay {
@@ -511,14 +361,12 @@ body {
     color: var(--Donemmynaija_accent_blue);
     text-decoration: none;
     font-size: 1.15rem;
-    transition: all 0.3s ease;
     background: rgba(8, 12, 22, 0.6);
 }
 
 .Donemmynaija_icon_circle:hover {
     background-color: var(--Donemmynaija_accent_blue);
     color: var(--Donemmynaija_bg_color);
-    transform: translateY(-3px);
     border-style: solid;
 }
 
@@ -551,7 +399,7 @@ body {
 @media (max-width: 900px) {
     .Donemmynaija_nav_toggle { display: block; }
     .Donemmynaija_nav_links {
-        display: flex;
+        display: none;
         flex-direction: column;
         position: absolute;
         top: 100%;
@@ -560,13 +408,9 @@ body {
         background: rgba(8, 12, 22, 0.98);
         padding: 1.5rem 0;
         gap: 1.2rem;
-        opacity: 0;
-        visibility: hidden;
-        transition: all 0.3s ease-in-out;
     }
     .Donemmynaija_nav_links.Donemmynaija_active {
-        opacity: 1;
-        visibility: visible;
+        display: flex;
     }
     .Donemmynaija_hero_title { font-size: 1.9rem; }
     .Donemmynaija_fee_amount { font-size: 1.5rem; }
